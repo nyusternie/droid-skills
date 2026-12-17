@@ -9,6 +9,7 @@
 // (no fifth hand-maintained file — AGENTS.md rule 5). Pure helpers are
 // exported and fixture-tested (apps/web/src/lib/mcp-catalog.test.js).
 
+import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -41,13 +42,22 @@ export function parseServedFrontmatter(text) {
   return fields
 }
 
-/** Assemble the catalog object from parsed entries ({slug, name, description}). */
+/**
+ * Assemble the catalog object from parsed entries. Each entry carries the
+ * fields BOTH /mcp faces need: the https URL (legacy face), the skill://
+ * URI + full frontmatter + sha256 digest + byte size (the 2026-07-28
+ * Skills extension manifest per SEP-2640).
+ */
 export function buildCatalog(entries) {
   const skills = entries.map((e) => ({
     slug: e.slug,
     name: e.name,
     description: e.description,
     url: e.slug === INDEX_SLUG ? `${BASE_URL}/SKILL.md` : `${BASE_URL}/${e.slug}/SKILL.md`,
+    skillUri: `skill://${e.name}/SKILL.md`,
+    frontmatter: e.frontmatter,
+    digest: e.digest,
+    size: e.size,
   }))
   return { generated: new Date().toISOString(), base: BASE_URL, skills }
 }
@@ -67,20 +77,36 @@ function main() {
   for (const dir of dirs) {
     const skillPath = join(dist, dir.name, 'SKILL.md')
     if (!existsSync(skillPath)) continue
-    const fields = parseServedFrontmatter(readFileSync(skillPath, 'utf8'))
+    const buf = readFileSync(skillPath)
+    const fields = parseServedFrontmatter(buf.toString('utf8'))
     if (!fields || !fields.name || !fields.description) {
       console.error(`${skillPath}: missing name/description frontmatter`)
       process.exit(1)
     }
-    entries.push({ slug: dir.name, name: fields.name, description: fields.description })
+    entries.push({
+      slug: dir.name,
+      name: fields.name,
+      description: fields.description,
+      frontmatter: fields,
+      digest: `sha256:${createHash('sha256').update(buf).digest('hex')}`,
+      size: buf.length,
+    })
   }
 
-  const indexFields = parseServedFrontmatter(readFileSync(indexPath, 'utf8'))
+  const indexBuf = readFileSync(indexPath)
+  const indexFields = parseServedFrontmatter(indexBuf.toString('utf8'))
   if (!indexFields || !indexFields.name || !indexFields.description) {
     console.error(`${indexPath}: missing name/description frontmatter`)
     process.exit(1)
   }
-  entries.push({ slug: INDEX_SLUG, name: indexFields.name, description: indexFields.description })
+  entries.push({
+    slug: INDEX_SLUG,
+    name: indexFields.name,
+    description: indexFields.description,
+    frontmatter: indexFields,
+    digest: `sha256:${createHash('sha256').update(indexBuf).digest('hex')}`,
+    size: indexBuf.length,
+  })
 
   const catalog = buildCatalog(entries)
   const out = join(dist, 'mcp-catalog.json')

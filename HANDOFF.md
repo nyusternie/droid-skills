@@ -583,6 +583,50 @@ tools/call get_skill adb → BYTE-IDENTICAL to the live /adb/SKILL.md
 /mcp-catalog.json → 200 application/json, 4 skills; static product
 unchanged (/SKILL.md text/markdown, /llms.txt 200). Production live.
 
+### 2026-12-17 — /mcp Phase 2: the official Skills extension (dual-face)
+
+Owner direction (same session): /mcp gains NATIVE skill serving via the
+official MCP Skills extension `io.modelcontextprotocol/skills`
+(SEP-2640, Final — verified live against modelcontextprotocol.io),
+which rides protocol revision **2026-07-28** (the stateless revision:
+`server/discover`, per-request `_meta`). The extension's skill format
+IS the Agent Skills spec this site already serves and CI-validates
+(skills-ref) — the natural MCP surface for droidskills.dev.
+
+Dual-face design (zero breakage): the legacy 2025-06-18 `initialize`
+face (tools list_skills/get_skill, https resources) stays
+byte-compatible for pi and every current client; the modern face adds
+server/discover (declaring resources + the skills extension),
+`skills/list` + `skills/get` with `skill://<name>/SKILL.md` URIs,
+frontmatter (all fields, unchanged) and the SEP-2640 manifest (sha256
+digest + byte size per file), content served through resources/read
+with the 2026-07-28 envelope (resultType/ttlMs/cacheScope + result
+_meta.serverInfo). Validation per the 2026-07-28 spec pages, all
+verified this session: required request _meta (protocolVersion +
+clientCapabilities; missing → -32602 + HTTP 400), header-vs-body version
+match (-32020 HeaderMismatch + 400), unsupported version (-32022 + 400,
+supportedVersions in data), unknown method (-32601 + HTTP 404 modern /
+200 legacy), skills/get unknown URI → -32602 (SEP-2640), unknown
+resource → -32602 modern / -32002 legacy. Response MCP-Protocol-Version
+header carries the answering face's version. Deliberate leniencies
+(documented in source): Mcp-Param-* argument headers are not validated
+(read-only server, no header-driven routing), and requests with no
+version signals fall to the legacy face. pi does not yet consume the
+Skills extension (pi loads skills from disk; it is absent from the
+extension's client support matrix — ChatGPT/fast-agent/MS Agent
+Framework are "Partial"), so the legacy face is what serves pi TODAY;
+the skills face is spec-forward for extension-aware hosts.
+
+Implementation: functions/mcp.ts rewritten — rpcDispatch now returns
+{ rpc, status, protocolVersion }; the catalog generator emits skillUri +
+frontmatter + sha256 + size per skill (both CI jobs); both test suites
+extended (mcp-rpc.test.js: both faces + every validation rule;
+mcp-catalog.test.js: manifest fields). Local smokes all green under
+Node 24 strip-types: dual-face dispatcher + handlers, per-face response
+headers, catalog CLI end-to-end on a fixture dist (sha256 matches
+`sha256sum`). Live verification of the modern face follows this deploy —
+receipts appended below.
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).

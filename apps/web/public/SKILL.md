@@ -16,7 +16,7 @@ Android moves faster than your training data. Current API levels drift, commands
 
 **Base URL:** `https://droidskills.dev/<skill>/SKILL.md`
 
-**MCP:** `https://droidskills.dev/mcp` — the same skills over the Model Context Protocol (stateless Streamable HTTP; tools: `list_skills`, `get_skill`).
+**MCP:** `https://droidskills.dev/mcp` — the same skills over the Model Context Protocol (stateless Streamable HTTP). Classic tools: `list_skills`, `get_skill`; natively as Skills (`skills/list`, `skills/get`) via the `io.modelcontextprotocol/skills` extension on protocol revision 2026-07-28.
 
 ## The full directory of ALL skills
 

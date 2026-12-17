@@ -11,5 +11,5 @@
 ## Optional
 
 - [Index skill](https://droidskills.dev/SKILL.md): the root SKILL.md — the full directory of all skills.
-- [MCP endpoint](https://droidskills.dev/mcp): the same skills as MCP tools/resources — stateless Streamable HTTP.
+- [MCP endpoint](https://droidskills.dev/mcp): the same skills as MCP tools/resources and natively via the Skills extension (`io.modelcontextprotocol/skills`, revision 2026-07-28) — stateless Streamable HTTP.
 - [About](https://droidskills.dev/about): the project, the verification discipline, the ground rules.

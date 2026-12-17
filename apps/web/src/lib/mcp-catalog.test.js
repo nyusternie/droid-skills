@@ -38,11 +38,24 @@ describe('parseServedFrontmatter', () => {
 })
 
 describe('buildCatalog', () => {
-  it('maps per-skill slugs to /<slug>/SKILL.md and the index to /SKILL.md', () => {
+  it('maps slugs to https URLs, names to skill:// URIs, and carries the Skills-extension manifest fields', () => {
     const catalog = buildCatalog([
-      { slug: 'android-versions', name: 'android-versions', description: 'trigger A' },
-      { slug: 'adb', name: 'adb', description: 'trigger B' },
-      { slug: INDEX_SLUG, name: 'droidskills', description: 'trigger C' },
+      {
+        slug: 'android-versions',
+        name: 'android-versions',
+        description: 'trigger A',
+        frontmatter: { name: 'android-versions', description: 'trigger A', license: 'MIT' },
+        digest: 'sha256:aaa',
+        size: 100,
+      },
+      {
+        slug: INDEX_SLUG,
+        name: 'droidskills',
+        description: 'trigger C',
+        frontmatter: { name: 'droidskills', description: 'trigger C', license: 'MIT' },
+        digest: 'sha256:bbb',
+        size: 200,
+      },
     ])
     expect(catalog.base).toBe(BASE_URL)
     expect(new Date(catalog.generated).toISOString()).toBe(catalog.generated)
@@ -52,19 +65,28 @@ describe('buildCatalog', () => {
         name: 'android-versions',
         description: 'trigger A',
         url: 'https://droidskills.dev/android-versions/SKILL.md',
-      },
-      {
-        slug: 'adb',
-        name: 'adb',
-        description: 'trigger B',
-        url: 'https://droidskills.dev/adb/SKILL.md',
+        skillUri: 'skill://android-versions/SKILL.md',
+        frontmatter: { name: 'android-versions', description: 'trigger A', license: 'MIT' },
+        digest: 'sha256:aaa',
+        size: 100,
       },
       {
         slug: 'droidskills',
         name: 'droidskills',
         description: 'trigger C',
         url: 'https://droidskills.dev/SKILL.md',
+        skillUri: 'skill://droidskills/SKILL.md',
+        frontmatter: { name: 'droidskills', description: 'trigger C', license: 'MIT' },
+        digest: 'sha256:bbb',
+        size: 200,
       },
     ])
+  })
+
+  it('parses ALL frontmatter fields through to the manifest (SEP-2640: fields unchanged)', () => {
+    const text = '---\nname: "logcat"\ndescription: "Use when logs."\nlicense: MIT\n---\n\n# Logcat'
+    const fields = parseServedFrontmatter(text)
+    const [entry] = buildCatalog([{ slug: 'logcat', name: fields.name, description: fields.description, frontmatter: fields, digest: 'sha256:c', size: 3 }]).skills
+    expect(entry.frontmatter).toEqual({ name: 'logcat', description: 'Use when logs.', license: 'MIT' })
   })
 })

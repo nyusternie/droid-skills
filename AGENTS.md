@@ -19,9 +19,13 @@ description), served over plain HTTP at stable URLs:
 - `https://droidskills.dev/<skill>/SKILL.md` — one file per topic
 - `https://droidskills.dev/llms.txt` — the machine-readable catalog
 - `https://droidskills.dev/mcp` — the MCP (Model Context Protocol)
-  endpoint (owner ruling 2026-12-17): stateless Streamable HTTP
-  (`functions/mcp.ts`) serving the same skills as MCP tools/resources —
-  the ONE dynamic surface (rule 4 amendment)
+  endpoint (owner rulings 2026-12-17): stateless Streamable HTTP
+  (`functions/mcp.ts`) serving the same skills BOTH as classic MCP
+  tools/resources (revision 2025-06-18, the `initialize` face pi speaks)
+  AND natively via the official Skills extension
+  `io.modelcontextprotocol/skills` (SEP-2640) on revision 2026-07-28
+  (`skills/list` + `skills/get`, `skill://<name>/SKILL.md`) — the ONE
+  dynamic surface (rule 4 amendment)
 
 The human-facing pages (`/`, `/skills`, `/<skill>/`, `/about`) are thin,
 wrappers around the same content (JS is enhancement-only — rule 4). `/skills` is the full
