@@ -50,6 +50,12 @@ jobs:
       - name: Build (static export)
         run: pnpm --filter droidskills-web build
 
+      # Emits dist/mcp-catalog.json — the catalog the /mcp Pages Function
+      # (functions/mcp.ts) serves its tools from, generated from the BUILT
+      # skill files so the MCP layer can never drift from what is served.
+      - name: Generate MCP catalog
+        run: pnpm mcp:catalog
+
       # Validates the dist/ SKILL.md files agents actually fetch, using
       # the spec's official reference validator (agentskills.io
       # specification, added 2026-11-11). Runs on the built output, so it
@@ -83,6 +89,11 @@ jobs:
 
       - name: Build (static export)
         run: pnpm --filter droidskills-web build
+
+      # Same catalog step as the test job — must run after Build, before
+      # the wrangler deploy picks up dist/ (the /mcp Function reads it).
+      - name: Generate MCP catalog
+        run: pnpm mcp:catalog
 
       # Mirrors rootmyandroid@master's live deploy step exactly (verified
       # 2026-11-09 via gh api): v4 + packageManager pnpm + NO wranglerVersion

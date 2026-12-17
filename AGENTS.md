@@ -18,6 +18,10 @@ description), served over plain HTTP at stable URLs:
   every published skill with its verbatim "Use when…" trigger)
 - `https://droidskills.dev/<skill>/SKILL.md` — one file per topic
 - `https://droidskills.dev/llms.txt` — the machine-readable catalog
+- `https://droidskills.dev/mcp` — the MCP (Model Context Protocol)
+  endpoint (owner ruling 2026-12-17): stateless Streamable HTTP
+  (`functions/mcp.ts`) serving the same skills as MCP tools/resources —
+  the ONE dynamic surface (rule 4 amendment)
 
 The human-facing pages (`/`, `/skills`, `/<skill>/`, `/about`) are thin,
 wrappers around the same content (JS is enhancement-only — rule 4). `/skills` is the full
@@ -54,6 +58,7 @@ email field anywhere on the site).
 │       └── public/         # SKILL.md, llms.txt, _headers, _redirects,
 │                           # robots.txt, favicon.svg, fonts/ (Orbitron),
 │                           # js/copy.js (the ONE enhancement script, rule 4)
+├── functions/mcp.ts        # the /mcp MCP endpoint — the ONE dynamic surface (rule 4 amendment)
 ├── .github/workflows/web.yml   # CI + Cloudflare Pages deploy gate
 ├── pnpm-workspace.yaml     # nodeLinker hoisted + overrides + allowBuilds
 └── package.json            # root scripts only; private, no publish
@@ -124,10 +129,11 @@ email field anywhere on the site).
 | Type-check      | `pnpm check`               |
 | Test (all pkgs) | `pnpm test`                |
 | Build (static)  | `pnpm build`               |
+| MCP catalog     | `pnpm mcp:catalog` (after `pnpm build`) |
 
 CI mirrors these exactly: every push to `master` runs check → test:coverage →
-build, and only then deploys `apps/web/dist` to Cloudflare Pages (see
-`.github/workflows/web.yml`).
+build → mcp:catalog → validate:skills, and only then deploys
+`apps/web/dist` to Cloudflare Pages (see `.github/workflows/web.yml`).
 
 ## Hard rules for agents
 
@@ -153,7 +159,12 @@ build, and only then deploys `apps/web/dist` to Cloudflare Pages (see
    — all content readable, and every JS-wired feature has a working no-JS
    path (e.g. the copy button falls back to click-to-select). JavaScript
    never gates content. All dynamic/backend functionality remains out of
-   scope by design. 100% static prerendering is also an SEO requirement
+   scope by design, with the ONE exception of the stateless MCP endpoint
+   at `droidskills.dev/mcp` (owner ruling 2026-12-17): a read-only Pages
+   Function (`functions/mcp.ts`) re-serving the already-public skill
+   files over the Model Context Protocol — it can never gate content,
+   every HTML page stays 100% static, and all other paths fall through
+   to static assets. 100% static prerendering is also an SEO requirement
    (owner ruling 2026-11-10): every page ships as a real file in `dist/` —
    verify with `find apps/web/dist -name '*.html'` after each build.
 5. **Skills are the content collection.** One Markdown file per skill in

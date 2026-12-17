@@ -10,7 +10,8 @@
     "check": "node tools/check-pinned-versions.mjs && pnpm --filter droidskills-web check",
     "lint": "pnpm --filter droidskills-web check",
     "test": "pnpm -r test",
-    "validate:skills": "node tools/validate-skills.mjs"
+    "validate:skills": "node tools/validate-skills.mjs",
+    "mcp:catalog": "node tools/generate-mcp-catalog.mjs"
   },
   "engines": {
     "node": ">=18.17.0",

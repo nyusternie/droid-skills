@@ -523,6 +523,53 @@ its test, Base.astro footer, index.astro, about.astro, public/SKILL.md,
 public/llms.txt, and `license` fields in both package.json files.
 Entries above keep their original CC0 wording — history is history.
 
+### 2026-12-17 — /mcp: the site gains an MCP endpoint (rule 4 amended)
+
+Owner ruling 2026-12-17: droidskills.dev gains a Model Context Protocol
+endpoint at `https://droidskills.dev/mcp` — the ONE dynamic surface,
+amending rule 4's "all dynamic/backend functionality out of scope". It
+is a stateless Pages Function (`functions/mcp.ts`): JSON-RPC 2.0 over
+POST (Streamable HTTP), 202 for notifications, 405 on GET, CORS-open,
+no auth, no sessions — a pure protocol adapter that re-serves the
+already-public static skill files by self-fetching the same origin. It
+cannot gate content; every HTML page stays 100% static; all other
+paths fall through to static assets (verified against Cloudflare
+docs: "if a functions folder exists where the command is run, that
+functions folder will be uploaded with the project"; unmatched
+routes fall back to static assets; _routes.json auto-scopes
+invocations). Consumption: `pi mcp add droidskills --url
+https://droidskills.dev/mcp` (pi speaks stdio or streamable HTTP;
+legacy SSE unsupported — verified against the pi MCP docs this
+session).
+
+Architecture decision (owner chose the Pages Function over a Workers
+route / full Workers-static-assets migration, after in-session review):
+zero new permissions — the CI token already deploys this Pages project;
+zero DNS/zone changes; blast radius physically capped at /mcp. Workers
+routes DO take precedence over Pages custom domains (Cloudflare
+docs), so the Worker-route variant remains viable later; the endgame
+(one Worker with static assets serving site + /mcp in one fetch
+handler) is elective — nothing forces it (_headers is supported
+natively by Workers static assets, verified).
+
+Implementation: `functions/mcp.ts` — pure `rpcDispatch` + thin
+onRequest* handlers, fixture-tested by
+`apps/web/src/lib/mcp-rpc.test.js` (initialize / tools list+call,
+resources list+read, all JSON-RPC error envelopes); tools
+`list_skills` + `get_skill`, resources at each skill's own https URL.
+`tools/generate-mcp-catalog.mjs` (peer of validate-skills.mjs, tested
+by `apps/web/src/lib/mcp-catalog.test.js`) emits `dist/mcp-catalog.json`
+from the BUILT skill files — build-time generation so the MCP layer
+can never drift from what is served (no fifth hand-maintained file,
+rule 5). Wired into BOTH CI jobs after Build, before
+Deploy/validate (`pnpm mcp:catalog`). Local smokes this session: the
+real skill-markdown.ts emitter output round-trips through the catalog
+parser; the dispatcher serves initialize/202/405/parse-error/-32603
+correctly under Node 24 strip-types. Discovery lines added to README,
+public/SKILL.md, llms.txt. Ship-time verification: CI green → live
+JSON-RPC curls → static routes byte-unchanged; live-check results
+appended below after deploy.
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).

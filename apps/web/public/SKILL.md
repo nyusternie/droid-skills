@@ -16,6 +16,8 @@ Android moves faster than your training data. Current API levels drift, commands
 
 **Base URL:** `https://droidskills.dev/<skill>/SKILL.md`
 
+**MCP:** `https://droidskills.dev/mcp` — the same skills over the Model Context Protocol (stateless Streamable HTTP; tools: `list_skills`, `get_skill`).
+
 ## The full directory of ALL skills
 
 Every published skill, with its complete "Use when…" trigger (verbatim from the skill's own frontmatter — the same text skill-loaders match on) and its stable URLs. This section is hand-maintained: it gains or loses an entry exactly when a skill ships or retires (AGENTS.md rule 5).

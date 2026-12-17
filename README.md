@@ -17,6 +17,9 @@ itself is TLD-agnostic (`droidskills`; owner ruling 2026-11-10).
 - `/skills/` — the full shelf (human page; owner ruling 2026-11-10)
 - `/<skill>/` — the human page for one skill
 - `/llms.txt` — the machine-readable catalog
+- `/mcp` — the MCP (Model Context Protocol) endpoint — the same skills as
+  MCP tools/resources over stateless Streamable HTTP (`functions/mcp.ts`;
+  the one dynamic surface, owner ruling 2026-12-17)
 - `/about` — the project, the verification discipline, the ground rules
 
 Brand: the green robot (`apps/web/public/favicon.svg`,
