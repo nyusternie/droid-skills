@@ -627,6 +627,22 @@ headers, catalog CLI end-to-end on a fixture dist (sha256 matches
 `sha256sum`). Live verification of the modern face follows this deploy —
 receipts appended below.
 
+Live-verified 2026-12-17 after the Phase 2 deploy (CI run 50170026674,
+both jobs green; all curls via `--resolve` against the edge
+172.66.47.121, with MCP-Protocol-Version header + full request _meta):
+server/discover → 200, supportedVersions ["2026-07-28"], capabilities
+declaring io.modelcontextprotocol/skills, ttlMs 3600000; skills/list →
+all 4 skills as skill://<name>/SKILL.md with complete frontmatter
+(name/description/license) and sha256+size manifests; skills/get → same
+entry shape; the adb manifest digest is EXACTLY `sha256sum` of the live
+/adb/SKILL.md; resources/read on skill://adb/SKILL.md → verbatim
+content with resultType complete; validation live: skills/list without
+_meta → HTTP 400 + -32602, header/body version mismatch → 400 + -32020,
+unknown modern method → HTTP 404 + -32601; legacy-face regression green:
+initialize → 2025-06-18, tools/call get_skill working, and the response
+MCP-Protocol-Version headers carry the answering face (2025-06-18
+legacy / 2026-07-28 modern).
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).
