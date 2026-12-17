@@ -570,6 +570,19 @@ public/SKILL.md, llms.txt. Ship-time verification: CI green → live
 JSON-RPC curls → static routes byte-unchanged; live-check results
 appended below after deploy.
 
+Live-verified 2026-12-17 after deploy (CI run 50159779208, both jobs
+green — check; tests+coverage with the new mcp test files; build; the
+catalog step in BOTH jobs; skills-ref; deploy — all live curls via
+`--resolve` against the edge 172.66.47.121): POST initialize → 200,
+protocolVersion 2025-06-18, serverInfo droidskills/1.0.0; tools/list →
+list_skills + get_skill; tools/call list_skills → 4 skills (adb,
+android-versions, logcat, droidskills) with full triggers + URLs;
+tools/call get_skill adb → BYTE-IDENTICAL to the live /adb/SKILL.md
+(`cmp` clean); notifications/initialized → 202 empty; GET → 405 with
+`Allow: POST, OPTIONS`; OPTIONS preflight → 204 + CORS headers;
+/mcp-catalog.json → 200 application/json, 4 skills; static product
+unchanged (/SKILL.md text/markdown, /llms.txt 200). Production live.
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).
