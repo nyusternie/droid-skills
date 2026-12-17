@@ -2,6 +2,7 @@
   "name": "droidskills",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Android Harness — The Agency for Agentic Android: device-tested guides, agentic tooling, and profiles of the top Android harnesses.",
   "scripts": {
     "dev": "pnpm --filter droidskills-web dev",

@@ -74,11 +74,12 @@ logic, comments, and structure — treat every file as production-critical.
 
 ## License
 
-Everything here is public domain — CC0 1.0, no rights reserved (see
-[LICENSE](LICENSE)). By contributing, you dedicate your contribution to
-the public domain under the same terms. If you cannot do that (for
-example, your employer's agreement forbids it), please do not submit the
-contribution.
+The codebase is MIT licensed — "Copyright (c) 2026 APECS Dev" (see
+[LICENSE](LICENSE)); the media assets `apps/web/public/og-image.png` and
+`apps/web/public/favicon.svg` are dedicated CC0 1.0. By contributing, you
+license your contribution under the repository's MIT terms. If you
+cannot do that (for example, your employer's agreement forbids it), please
+do not submit the contribution.
 
 ## Code of conduct
 

@@ -4,7 +4,7 @@
 
 Skill files for Android AI agents — verified, dated corrections
 to stale model knowledge, served over plain HTTP as SKILL.md files.
-Public domain (CC0 1.0). Live at https://droidskills.dev — the repo name
+MIT licensed; media CC0 1.0. Live at https://droidskills.dev — the repo name
 itself is TLD-agnostic (`droidskills`; owner ruling 2026-11-10).
 
 - [AGENTS.md](AGENTS.md) — the working rules (mission, hard rules, commands)
@@ -43,6 +43,7 @@ buttons; every page works with JavaScript disabled — AGENTS.md rule 4).
 Contributions are a first-class part of this project — wrong-fact reports,
 new skill proposals, fixes, tooling. Read [CONTRIBUTING.md](CONTRIBUTING.md)
 first: the bar is the verification discipline (every dated fact names its
-retrieval date and source page), and contributions are dedicated to the
-public domain under CC0 1.0 (full legal text: [LICENSE](LICENSE)).
+retrieval date and source page), and contributions are MIT licensed (full
+text: [LICENSE](LICENSE)); the media assets `apps/web/public/og-image.png`
+and `apps/web/public/favicon.svg` are dedicated CC0 1.0.
 Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

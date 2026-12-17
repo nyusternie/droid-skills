@@ -503,6 +503,26 @@ Clean composition with generous whitespace. No border, no shadow, no gradient, n
   (and `hidden`) in all 7 built HTML pages, script order theme.js →
   copy.js verified, theme.js verified in `dist/js/`.
 
+### 2026-12-17 — license ruling: the codebase is MIT (CC0 was media-only)
+
+Owner ruling 2026-12-17: the 2026-11-09 "everything is public domain
+(CC0 1.0)" stance was intended for **media assets, not code** — the
+codebase is **MIT**, copyright "Copyright (c) 2026 APECS Dev". Skill
+`.md` files count as code, so the served-SKILL.md `license` frontmatter
+flips `CC0-1.0` → `MIT` and `SKILL_LICENSE` stays a site-wide constant
+(no per-skill configurability — unchanged). Media that stays CC0 1.0:
+`apps/web/public/og-image.png` + `apps/web/public/favicon.svg`
+(dedication notes now in README.md + CONTRIBUTING.md). Trigger context:
+the owner proposed github.com/APECSdev/security-audit-skill as the
+first new-skill candidate — verified to be a byte-identical fork of
+cloudflare/security-audit-skill pinned at c1c8a8c (2026-09-14), content
+MIT (Cloudflare) — which surfaced the CC0 constant as an import
+blocker and produced this ruling. Swept in the same commit: LICENSE
+(MIT text), README.md, CONTRIBUTING.md, AGENTS.md, skill-markdown.ts +
+its test, Base.astro footer, index.astro, about.astro, public/SKILL.md,
+public/llms.txt, and `license` fields in both package.json files.
+Entries above keep their original CC0 wording — history is history.
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).

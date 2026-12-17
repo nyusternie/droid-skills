@@ -27,8 +27,12 @@ from ethskills.com on 2026-11-09 ("Ethereum Knowledge for AI Agents" — same
 structure: root SKILL.md, per-topic SKILL.md, llms.txt). Never invert the
 priority: the served `.md` files are first-class, the HTML is the wrapper.
 
-Everything is **public domain (CC0 1.0)** — no rights reserved; agents and
-humans may take, remix, and re-serve the files. There is **no funnel**
+The codebase is **MIT** — "Copyright (c) 2026 APECS Dev", full text in
+[LICENSE](LICENSE) (owner ruling 2026-12-17: the 2026-11-09 CC0
+dedication was for MEDIA assets only — `apps/web/public/og-image.png`
+and `apps/web/public/favicon.svg` stay CC0 1.0; skill `.md` files count
+as code). Agents and humans may take, remix, and re-serve the files,
+preserving the copyright notice. There is **no funnel**
 (owner ruling 2026-11-09: NO email package — no accounts, no forms, no
 email field anywhere on the site).
 
