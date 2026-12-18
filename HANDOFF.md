@@ -714,6 +714,33 @@ the old absolute path was uncreatable on the VM without sudo).
 Runner registration token minted via the host's gh CLI (nyusternie,
 repo scope) — POST actions/runners/registration-token works.
 
+### 2026-12-18 — fdroid-review: the first contributed skill + the MCP-source ruling
+
+Owner directive 2026-12-18: the Root My Android review workstream's
+handoff (docs/HANDOFF-2026-12-18-droidskills-fdroid-review.md in the
+sibling repo, read and reviewed in-session) is ACCEPTED — publish
+`fdroid-review` as the fifth skill. Review verdict: the submission
+meets every house rule — corrections-first (ten dated corrections),
+plain-text sources with retrieval dates (the four governing
+F-Droid/fdroiddata sources re-verified live 2026-12-18, all HTTP
+200), no external links, no sibling naming in the skill body (their
+§1 claim verified by grep; attribution stays meta-docs-only, rule
+10), Android versions as minSdk/targetSdk integers only, name ==
+slug, frontmatter complete, MIT under our terms. One flagged
+deviation accepted: 138 lines vs the 40-76 house norm — a review is
+a procedure, the spec's 500-line guidance has headroom, and the
+standalone rule favors the single file over their offered split.
+The published file is byte-exact from their handoff §2 (cmp clean).
+
+Owner ruling 2026-12-18 (on their ask §7-§8): the rootmyandroid
+workstream consumes F-Droid review skills from droidskills.dev — the
+published SKILL.md is canonical for agents; their repo keeps
+operational detail only; updates flow MR-first through this repo.
+Their harnesses fetch via plain HTTP or the /mcp endpoint (both
+faces; native skills/get once their tooling adopts the Skills
+extension). The live URL + byte-exact served-file check is the
+reply to their §8 ask #2.
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).

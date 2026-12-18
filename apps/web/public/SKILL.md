@@ -1,6 +1,6 @@
 ---
 name: droidskills
-description: Use when a request involves Android — building, testing, debugging, inspecting, reverse-engineering, or security-auditing Android apps and devices. Covers ADB (USB and wireless pairing, authorization, read-only inspection), the Android version and API-level landscape (current release, version mapping, minSdkVersion and targetSdkVersion), log capture and triage with logcat, and the app attack-surface security audit (exported components, deep links, WebView hardening, backup exposure, network security config, signing). Includes topics such as platform-tools, USB debugging authorization, getprop device facts, behavior-change gates, logcat filters and buffers, crash-dump triage, and read-only APK and manifest inspection.
+description: Use when a request involves Android — building, testing, debugging, inspecting, reverse-engineering, or security-auditing Android apps and devices. Covers ADB (USB and wireless pairing, authorization, read-only inspection), the Android version and API-level landscape (current release, version mapping, minSdkVersion and targetSdkVersion), log capture and triage with logcat, the app attack-surface security audit (exported components, deep links, WebView hardening, backup exposure, network security config, signing), and F-Droid submission review (artifact and signer verification, device testing, VirusTotal, the official report). Includes topics such as platform-tools, USB debugging authorization, getprop device facts, behavior-change gates, logcat filters and buffers, crash-dump triage, read-only APK and manifest inspection, and F-Droid merge-request review.
 license: MIT
 ---
 
@@ -53,6 +53,15 @@ Human page: `https://droidskills.dev/logcat/` · Published 2026-11-09.
 The exported-component defaults that flip on intent filters, the Android 12 install gate, the allowBackup device-transfer caveat, WebView bridge boundaries, the cleartext timeline, and the read-only inspection kit. Verified 2026-12-17.
 
 Human page: `https://droidskills.dev/security-audit/` · Published 2026-12-17.
+
+### fdroid-review — [F-Droid review — testing a submitted app](https://droidskills.dev/fdroid-review/SKILL.md)
+
+> **Use when** a task involves reviewing an F-Droid app submission or an fdroiddata merge request — choosing a candidate, verifying the built artifact and its signer, testing on a device, checking permissions and network use, obtaining a VirusTotal scan, and writing the official review report. Corrects the assumptions that turn a review into a retraction, with dated precedents.
+
+Artifact, signer, permissions, device test, VirusTotal, and the official
+template. Evidence only — no verdicts, no requests. Verified 2026-12-18.
+
+Human page: `https://droidskills.dev/fdroid-review/` · Published 2026-12-18.
 
 ## Ground rules in every skill
 

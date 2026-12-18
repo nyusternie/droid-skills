@@ -233,6 +233,10 @@ build → mcp:catalog → validate:skills, and only then deploys
   Android-native security audit (framing ruling 2026-12-17), authored
   entirely from primary Android sources after a full live-verification
   pass (HANDOFF.md §3).
+- **`fdroid-review` (2026-12-18)** — the first CONTRIBUTED skill (Root My
+  Android review workstream; attribution in meta-docs only, rule 10): the
+  F-Droid submission review procedure. The workstream consumes it from
+  https://droidskills.dev/mcp (owner ruling 2026-12-18, HANDOFF.md §3).
 - **Next session (owner confirmed 2026-11-10): start adding NEW skills**
   — the candidates and the required live-verification pass are queued in
   HANDOFF.md §5; rule 5 lists the FOUR files each addition touches.

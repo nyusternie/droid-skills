@@ -8,6 +8,7 @@
 - [Android versions](https://droidskills.dev/android-versions/SKILL.md): current release and API-level map, dated and verified.
 - [Logcat](https://droidskills.dev/logcat/SKILL.md): capture, filter, triage device logs.
 - [Security audit](https://droidskills.dev/security-audit/SKILL.md): the app attack surface — exported components, deep links, WebViews, backup, network, signing.
+- [F-Droid review](https://droidskills.dev/fdroid-review/SKILL.md): review an app submission — artifact, signer, permissions, device test, VirusTotal, the official report.
 
 ## Optional
 
