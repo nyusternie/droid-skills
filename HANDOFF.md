@@ -741,6 +741,32 @@ faces; native skills/get once their tooling adopts the Skills
 extension). The live URL + byte-exact served-file check is the
 reply to their §8 ask #2.
 
+LIVE receipts (all verified 2026-12-18 via curl --resolve against
+edge 172.66.47.121, the dev-box stale-negative resolver caveat):
+/fdroid-review/SKILL.md 200 `text/markdown; charset=utf-8`, served
+frontmatter convention-pure (name, verbatim description,
+license: MIT) with the body byte-identical to the contributed
+source; /fdroid-review/ human page 200; root /SKILL.md directory +
+description and /llms.txt list it. /mcp legacy face: list_skills
+serves all six entries, get_skill {slug: fdroid-review} returns
+the 7,394-byte file; modern face: skills/list serves
+skill://fdroid-review/SKILL.md among the six URIs, skills/get
+returns the full skill object (frontmatter + sha256:869e6f58…
+digest, size 7394, resultType envelope). /mcp-catalog.json lists
+the skillUri. security-audit's receipts landed earlier the same
+way: its run 50327353870 rerun deployed green and /mcp served it
+before the fdroid push. Deploy commits: 224c627 (the skill +
+rule-5 four-file touch) → 610af77 (CI: catalog step calls node
+directly — the zero-dependency tool, after the pnpm shim fell off
+PATH mid-job in the deploy run's catalog step) → 662f20a (CI: drop
+cache: pnpm from setup-node — on a persistent runner the pnpm
+store survives on disk, and setup-node's cache mode hit the same
+intermittent shim lookup failure); final run 50332883892 green on
+apecsdev-ds, both jobs. Root cause of the shim flake never pinned
+(binary present, PATH intermittently lost; no sibling-job overlap
+— their runs ended 19 min before our first failure; if it recurs,
+check the action-setup PNPM_HOME export path).
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).
