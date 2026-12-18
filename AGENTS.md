@@ -235,6 +235,13 @@ build → mcp:catalog → validate:skills, and only then deploys
 - New skills follow the ethskills pattern: corrections-first ("what you
   might be wrong about"), dated facts, embedded verification commands.
   Keep each skill standalone — an agent fetches only the one it needs.
+- **Android-native framing (owner ruling 2026-12-17).** Every skill is
+  framed, named, and authored as an Android-native skill for AI
+  harnesses — never as a third-party "skill pack". Imported or adapted
+  upstream material is re-authored to the Android-native frame; upstream
+  provenance (and any license-required attribution) lives in repo
+  meta-docs and at most a one-line provenance note in the skill body —
+  never in the product framing.
 - Cross-references between skills use absolute own-host URLs
   (`https://droidskills.dev/<skill>/SKILL.md`) — rule 9 bans only
   OTHER-host links; own URLs are the product.

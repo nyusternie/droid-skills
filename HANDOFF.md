@@ -643,6 +643,26 @@ initialize → 2025-06-18, tools/call get_skill working, and the response
 MCP-Protocol-Version headers carry the answering face (2025-06-18
 legacy / 2026-07-28 modern).
 
+### 2026-12-17 — framing ruling: every skill is Android-native
+
+Owner ruling 2026-12-17: no skill is ever framed as a third-party
+"skill pack" — everything on droidskills.dev is framed, named, and
+authored as an **Android-native skill for AI harnesses** (every
+consumer is an AI harness: SKILL.md over plain HTTP + the /mcp
+endpoint with the Skills extension). This resolves the open
+security-skill decision: the first new skill will be an ANDROID-NATIVE
+security-audit skill — authored in-house to the house pattern
+(corrections-first, dated and verified facts, embedded verification
+commands, read-only discipline), adapting upstream methodology where
+useful with a one-line provenance note in the skill body + MIT
+attribution in repo meta-docs — never a verbatim re-serve of the
+general-purpose upstream under third-party framing. Naming upstream
+repos remains allowed in repo meta-docs only (decision-log provenance —
+same carve-out pattern as sibling naming, rule 10). Verified at ruling
+time: "skill pack" appears nowhere in the repo, and site-facing files
+name Cloudflare only as the hosting platform in config comments
+(_headers/_redirects) — no framing changes needed in the tree.
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).
