@@ -38,7 +38,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
+          # No `cache: pnpm`: on a persistent self-hosted runner the pnpm
+          # store survives on disk (hard-link reuse verified), and setup-node's
+          # cache mode intermittently lost the pnpm shim lookup mid-job on the
+          # apecsdev stopgap runner (2026-12-18, two deploy-job failures).
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -88,7 +91,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
+          # No cache: pnpm here either — same apecsdev flake (see the test job).
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
