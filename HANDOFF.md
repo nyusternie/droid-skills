@@ -693,27 +693,6 @@ four-file touch done: collection file, public/SKILL.md (root
 description + directory section), llms.txt, _headers. CI gates + live
 verification follow; receipts appended below.
 
-### 2026-12-18 — CI runner stopgap: blackhost offline → the apecsdev VM
-
-blackhost-ds went offline after its last green run (50171327852,
-completed 2026-12-17T22:23Z); the queued security-audit run sat unpicked
-for 17+ minutes (self-hosted runners claim jobs in seconds when online).
-Owner directive 2026-12-18: run CI on the LOCAL APECS VirtualBox VM
-("apecsdev" — ssh 127.0.0.1:2222, user apecs, elementary OS 8, 8GB
-RAM, 812GB free) until blackhost is restored. Registered as GitHub
-Actions runner `apecsdev-ds` with the workflow's required `blackhost`
-label (runs-on: [self-hosted, blackhost] — zero workflow change for
-pickup; when blackhost returns, both runners serve the label and the
-VM runner is deregistered). No passwordless sudo on the VM → the
-runner runs under nohup (svc.sh/systemd deferred to the blackhost
-restoration). ONE workflow diff ships with this stopgap: the pnpm
-store-dir pin changes from the blackhost-absolute
-/home/gh-runner/pnpm-store/ds to $HOME/pnpm-store/ds (runner-agnostic;
-identical path on blackhost, pre-created as ~/pnpm-store/ds on the VM —
-the old absolute path was uncreatable on the VM without sudo).
-Runner registration token minted via the host's gh CLI (nyusternie,
-repo scope) — POST actions/runners/registration-token works.
-
 ### 2026-12-18 — fdroid-review: the first contributed skill + the MCP-source ruling
 
 Owner directive 2026-12-18: the Root My Android review workstream's
@@ -761,11 +740,10 @@ directly — the zero-dependency tool, after the pnpm shim fell off
 PATH mid-job in the deploy run's catalog step) → 662f20a (CI: drop
 cache: pnpm from setup-node — on a persistent runner the pnpm
 store survives on disk, and setup-node's cache mode hit the same
-intermittent shim lookup failure); final run 50332883892 green on
-apecsdev-ds, both jobs. Root cause of the shim flake never pinned
-(binary present, PATH intermittently lost; no sibling-job overlap
-— their runs ended 19 min before our first failure; if it recurs,
-check the action-setup PNPM_HOME export path).
+intermittent shim lookup failure); final run 50332883892 green,
+both jobs. Root cause of the shim flake never pinned (binary
+present, PATH intermittently lost; if it recurs, check the
+action-setup PNPM_HOME export path).
 
 ## 4. Infrastructure (all steps verified as landed)
 

@@ -29,9 +29,8 @@ jobs:
       # pnpm's default store-dir lives under XDG paths, which makes
       # actions/setup-node's `cache: pnpm` compute a cache path that does
       # not exist (save/restore fails). Pin the store under the runner
-      # user's HOME (gh-runner on blackhost, apecs on the apecsdev
-      # stopgap VM — owner ruling 2026-12-18) so cache paths are real;
-      # each runner pre-creates the directory.
+      # user's HOME so cache paths are real; each runner pre-creates
+      # the directory.
       - name: Pin pnpm store path
         run: pnpm config set store-dir $HOME/pnpm-store/ds
 
@@ -40,8 +39,8 @@ jobs:
           node-version: 22
           # No `cache: pnpm`: on a persistent self-hosted runner the pnpm
           # store survives on disk (hard-link reuse verified), and setup-node's
-          # cache mode intermittently lost the pnpm shim lookup mid-job on the
-          # apecsdev stopgap runner (2026-12-18, two deploy-job failures).
+          # cache mode intermittently lost the pnpm shim lookup mid-job on a
+          # self-hosted runner (2026-12-18, two deploy-job failures).
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -59,9 +58,9 @@ jobs:
       # (functions/mcp.ts) serves its tools from, generated from the BUILT
       # skill files so the MCP layer can never drift from what is served.
       # Called with node directly: the tool is zero-dependency by design,
-      # and the pnpm shim's PATH entry proved flaky mid-job on the apecsdev
-      # stopgap runner (2026-12-18 deploy job: pnpm worked for install+build,
-      # then 'command not found' here).
+      # and the pnpm shim's PATH entry proved flaky mid-job on a
+      # self-hosted runner (2026-12-18 deploy job: pnpm worked for
+      # install+build, then 'command not found' here).
       - name: Generate MCP catalog
         run: node tools/generate-mcp-catalog.mjs
 
@@ -91,7 +90,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          # No cache: pnpm here either — same apecsdev flake (see the test job).
+          # No cache: pnpm here either — same flake (see the test job).
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
