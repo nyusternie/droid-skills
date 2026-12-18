@@ -14,6 +14,7 @@ import {
   META_VERSION,
   META_CLIENT_CAPABILITIES,
   TOOLS,
+  buildTools,
 } from '../../../../functions/mcp.ts'
 
 const CATALOG = {
@@ -89,9 +90,41 @@ describe('rpcDispatch — LEGACY face (2025-06-18, what pi speaks)', () => {
 
   it('tools/list exposes list_skills + get_skill with schemas', async () => {
     const { rpc } = await rpcDispatch({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, fetcher)
-    expect(rpc).toEqual({ jsonrpc: '2.0', id: 2, result: { tools: TOOLS } })
+    expect(rpc).toEqual({ jsonrpc: '2.0', id: 2, result: { tools: buildTools(['adb', 'droidskills']) } })
     expect(TOOLS.length).toBe(2)
     expect(TOOLS[1].inputSchema.required[0]).toBe('slug')
+  })
+
+  it('tools/list enumerates the LIVE catalog slugs — the advertised list cannot lag served skills', async () => {
+    const grownCatalog = {
+      ...CATALOG,
+      skills: [
+        ...CATALOG.skills,
+        {
+          ...CATALOG.skills[0],
+          slug: 'brand-new-skill',
+          name: 'brand-new-skill',
+          url: 'https://droidskills.dev/brand-new-skill/SKILL.md',
+          skillUri: 'skill://brand-new-skill/SKILL.md',
+        },
+      ],
+    }
+    const grownFetcher = async (url) => {
+      if (url === 'https://droidskills.dev/mcp-catalog.json') return JSON.stringify(grownCatalog)
+      throw new Error(`unexpected fetch ${url}`)
+    }
+    const { rpc } = await rpcDispatch({ jsonrpc: '2.0', id: 40, method: 'tools/list' }, grownFetcher)
+    const desc = rpc.result.tools[1].inputSchema.properties.slug.description
+    expect(desc).toBe("The skill slug — 'adb', 'brand-new-skill', or 'droidskills' for the root index.")
+  })
+
+  it('tools/list falls back to the static non-enumerating schema when the catalog is unreachable', async () => {
+    const deadFetcher = async () => {
+      throw new Error('catalog unreachable')
+    }
+    const { rpc, status } = await rpcDispatch({ jsonrpc: '2.0', id: 41, method: 'tools/list' }, deadFetcher)
+    expect(status).toBe(200)
+    expect(rpc.result.tools).toEqual(TOOLS)
   })
 
   it('tools/call list_skills renders slug — trigger — url per skill (legacy envelope, no resultType)', async () => {
@@ -256,7 +289,7 @@ describe('rpcDispatch — MODERN face (2026-07-28 + io.modelcontextprotocol/skil
       fetcher,
     )
     expect(rpc.result.resultType).toBe('complete')
-    expect(rpc.result.tools).toEqual(TOOLS)
+    expect(rpc.result.tools).toEqual(buildTools(['adb', 'droidskills']))
   })
 
   it('unknown method on the modern face: HTTP 404 + -32601', async () => {

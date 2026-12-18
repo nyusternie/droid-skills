@@ -113,13 +113,38 @@ const TOOLS = [
         slug: {
           type: 'string',
           description:
-            "The skill slug — 'adb', 'android-versions', 'logcat', or 'droidskills' for the root index.",
+            "The skill slug — call list_skills (or see https://droidskills.dev/SKILL.md) for the full directory; 'droidskills' is the root index.",
         },
       },
       required: ['slug'],
     },
   },
 ]
+
+/** Enumerate the LIVE catalog slugs into the get_skill inputSchema description
+ * so the advertised slugs can never lag behind what is actually served — the
+ * static TOOLS above carry only a non-enumerating fallback (also served when
+ * the catalog is unreachable). */
+function buildTools(slugs: string[]) {
+  const published = slugs.filter((s) => s !== 'droidskills')
+  if (published.length === 0) return TOOLS
+  const listed = published.map((s) => `'${s}'`).join(', ')
+  return [
+    TOOLS[0],
+    {
+      ...TOOLS[1],
+      inputSchema: {
+        ...TOOLS[1].inputSchema,
+        properties: {
+          slug: {
+            type: 'string',
+            description: `The skill slug — ${listed}, or 'droidskills' for the root index.`,
+          },
+        },
+      },
+    },
+  ]
+}
 
 /** Wrap a result in the 2026-07-28 envelope (resultType/ttlMs/cacheScope + result _meta.serverInfo). */
 function modernResult(id: unknown, result: Record<string, unknown>, ttlMs = 300000) {
@@ -328,12 +353,20 @@ export async function rpcDispatch(
       // --- shared methods (envelope keyed on the detected face) ----------
       case 'ping':
         return { rpc: modern ? modernResult(id, {}) : ok(id, {}), status: 200, protocolVersion: version }
-      case 'tools/list':
+      case 'tools/list': {
+        let tools = TOOLS
+        try {
+          const skills = await loadCatalog(fetcher)
+          tools = buildTools(skills.map((s) => s.slug))
+        } catch {
+          // catalog unreachable — advertise the static (non-enumerating) schema
+        }
         return {
-          rpc: modern ? modernResult(id, { tools: TOOLS }) : ok(id, { tools: TOOLS }),
+          rpc: modern ? modernResult(id, { tools }) : ok(id, { tools }),
           status: 200,
           protocolVersion: version,
         }
+      }
       case 'tools/call':
         return { rpc: await callTool(msg.params, fetcher, id, modern), status: 200, protocolVersion: version }
       case 'resources/list': {
@@ -454,6 +487,7 @@ export {
   META_VERSION,
   META_CLIENT_CAPABILITIES,
   TOOLS,
+  buildTools,
   CATALOG_URL,
   INDEX_URL,
 }
