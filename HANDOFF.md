@@ -775,6 +775,20 @@ paragraph verbatim. Root index description extended (house
 precedent); rule-5 four-file touch: collection file, root SKILL.md
 directory entry, llms.txt, _headers.
 
+LIVE receipts (same-day, curl --resolve against edge 172.66.47.121):
+/fdroid-review-tools/SKILL.md 200 `text/markdown; charset=utf-8`,
+served frontmatter convention-pure (name, verbatim description,
+license: MIT), body byte-identical to the contributed source; human
+page 200; the live fdroid-review/SKILL.md carries the 3d pointer;
+root /SKILL.md (description + directory) and /llms.txt list it;
+legacy list_skills serves seven entries, get_skill returns the
+9,195-byte file; modern skills/list serves skill://fdroid-review-
+tools/SKILL.md among the seven URIs, skills/get returns the full
+skill object (sha256:306a6ca3…, size 9195); /mcp-catalog.json
+lists it. Deploy commit 0951e0a, run 50345063868 green on the
+first attempt — also the first full pipeline under the job-private
+pnpm dest fix (commits 94d567c + f0009cb), no shim flake.
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).
