@@ -741,9 +741,13 @@ PATH mid-job in the deploy run's catalog step) → 662f20a (CI: drop
 cache: pnpm from setup-node — on a persistent runner the pnpm
 store survives on disk, and setup-node's cache mode hit the same
 intermittent shim lookup failure); final run 50332883892 green,
-both jobs. Root cause of the shim flake never pinned (binary
-present, PATH intermittently lost; if it recurs, check the
-action-setup PNPM_HOME export path).
+both jobs. Root cause of the shim flake pinned the same day:
+action-setup's default install dir (~/setup-pnpm) is shared per
+host user, and a concurrent job's install rewrote that shared shim
+dir mid-job — three 127s across 2026-12-18 runs, one verified by
+run-time overlap. Fix: every action-setup step installs to a
+job-private dest under runner.temp (commit follows the receipts); no
+shared pnpm location remains, so the class of failure is gone.
 
 ## 4. Infrastructure (all steps verified as landed)
 
