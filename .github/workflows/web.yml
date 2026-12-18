@@ -26,12 +26,14 @@ jobs:
         with:
           version: 11.21.0
 
-      # The runner's HOME is /home/gh-runner. pnpm's default store-dir lives
-      # under XDG paths, which makes actions/setup-node's `cache: pnpm`
-      # compute a cache path that does not exist (save/restore fails).
-      # Pin the store to a stable path so cache paths are real.
+      # pnpm's default store-dir lives under XDG paths, which makes
+      # actions/setup-node's `cache: pnpm` compute a cache path that does
+      # not exist (save/restore fails). Pin the store under the runner
+      # user's HOME (gh-runner on blackhost, apecs on the apecsdev
+      # stopgap VM — owner ruling 2026-12-18) so cache paths are real;
+      # each runner pre-creates the directory.
       - name: Pin pnpm store path
-        run: pnpm config set store-dir /home/gh-runner/pnpm-store/ds
+        run: pnpm config set store-dir $HOME/pnpm-store/ds
 
       - uses: actions/setup-node@v4
         with:
@@ -77,7 +79,7 @@ jobs:
           version: 11.21.0
 
       - name: Pin pnpm store path
-        run: pnpm config set store-dir /home/gh-runner/pnpm-store/ds
+        run: pnpm config set store-dir $HOME/pnpm-store/ds
 
       - uses: actions/setup-node@v4
         with:
