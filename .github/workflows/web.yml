@@ -25,6 +25,11 @@ jobs:
       - uses: pnpm/action-setup@v4
         with:
           version: 11.21.0
+          # Job-private install dir: action-setup's default (~
+          # setup-pnpm) is shared per host user, and a concurrent
+          # job's install rewrote that shared shim dir mid-job —
+          # 'pnpm: command not found' (127) three times, 2026-12-18.
+          dest: ${{ runner.temp }}/pnpm
 
       # pnpm's default store-dir lives under XDG paths, which makes
       # actions/setup-node's `cache: pnpm` compute a cache path that does
