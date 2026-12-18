@@ -789,6 +789,22 @@ lists it. Deploy commit 0951e0a, run 50345063868 green on the
 first attempt — also the first full pipeline under the job-private
 pnpm dest fix (commits 94d567c + f0009cb), no shim flake.
 
+### 2026-12-18 — mcp: tools/list slug enumeration goes catalog-derived
+
+Team catch (their report, same day): the get_skill inputSchema's slug
+description still enumerated the 3-skill era ('adb',
+'android-versions', 'logcat', or 'droidskills') — the tool itself
+accepted every served slug; only the advertised description lagged.
+Fix (commit ae172fa, run 50347081106 green): tools/list now builds
+the enumeration from the same live catalog every other handler
+loads (functions/mcp.ts buildTools) — the advertised list can never
+drift from what is served; the static schema keeps a
+non-enumerating fallback for the unreachable-catalog case. Two
+tests added (drift-proof property + fallback), the two tools/list
+expectations amended to the derived form — 42/42 green. Verified
+live on both faces: the slug description enumerates all seven
+entries incl. fdroid-review and fdroid-review-tools.
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).
