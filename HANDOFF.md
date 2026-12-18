@@ -749,6 +749,32 @@ run-time overlap. Fix: every action-setup step installs to a
 job-private dest under runner.temp (commit follows the receipts); no
 shared pnpm location remains, so the class of failure is gone.
 
+### 2026-12-18 — fdroid-review-tools: the executable half (second contributed skill)
+
+Their follow-up handoff (docs/HANDOFF-2026-12-18-droidskills-fdroid-
+review-tools.md in the sibling repo) is ACCEPTED — publish the
+five-script companion as the sixth skill and add a one-line own-host
+pointer inside the live fdroid-review skill. Review verdict:
+house-rule clean — frontmatter contract exact (name matches slug,
+verbatim Use-when trigger, keys name/description/summary/title/
+published/order), zero sibling names in the body (grep), zero
+markdown links (the two virustotal.com/api/v3 URLs are curl targets
+inside bash code, not links), zero dessert codenames, zero pack
+framing; the two cited governing sources re-verified live 200 the
+same day; the scripts are read-only (no writes to the MR, device or
+app) and the VT key comes from VT_API_KEY/VT_KEY_FILE and is never
+printed. 197 lines — same procedure rationale as fdroid-review, well
+under the 500-line guidance. Two non-blocking technical notes
+recorded for their team: `find | head -1` under `set -euo pipefail`
+is a latent SIGPIPE risk (benign at artifact-list sizes; their
+exercised copies prove it), and vet.sh hardcodes fdroiddata's
+numeric id 36528 for the member check while every other call uses
+the path form. Published byte-exact from their §2 (197 lines,
+9,381 bytes, cmp clean); the live fdroid-review.md gains their 3d
+paragraph verbatim. Root index description extended (house
+precedent); rule-5 four-file touch: collection file, root SKILL.md
+directory entry, llms.txt, _headers.
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).

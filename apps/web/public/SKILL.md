@@ -1,6 +1,6 @@
 ---
 name: droidskills
-description: Use when a request involves Android — building, testing, debugging, inspecting, reverse-engineering, or security-auditing Android apps and devices. Covers ADB (USB and wireless pairing, authorization, read-only inspection), the Android version and API-level landscape (current release, version mapping, minSdkVersion and targetSdkVersion), log capture and triage with logcat, the app attack-surface security audit (exported components, deep links, WebView hardening, backup exposure, network security config, signing), and F-Droid submission review (artifact and signer verification, device testing, VirusTotal, the official report). Includes topics such as platform-tools, USB debugging authorization, getprop device facts, behavior-change gates, logcat filters and buffers, crash-dump triage, read-only APK and manifest inspection, and F-Droid merge-request review.
+description: Use when a request involves Android — building, testing, debugging, inspecting, reverse-engineering, or security-auditing Android apps and devices. Covers ADB (USB and wireless pairing, authorization, read-only inspection), the Android version and API-level landscape (current release, version mapping, minSdkVersion and targetSdkVersion), log capture and triage with logcat, the app attack-surface security audit (exported components, deep links, WebView hardening, backup exposure, network security config, signing), and F-Droid submission review (artifact and signer verification, device testing, VirusTotal, the official report, with its runnable scripts). Includes topics such as platform-tools, USB debugging authorization, getprop device facts, behavior-change gates, logcat filters and buffers, crash-dump triage, read-only APK and manifest inspection, F-Droid merge-request review, and the companion scripts that run it.
 license: MIT
 ---
 
@@ -62,6 +62,15 @@ Artifact, signer, permissions, device test, VirusTotal, and the official
 template. Evidence only — no verdicts, no requests. Verified 2026-12-18.
 
 Human page: `https://droidskills.dev/fdroid-review/` · Published 2026-12-18.
+
+### fdroid-review-tools — [F-Droid review tools — the scripts](https://droidskills.dev/fdroid-review-tools/SKILL.md)
+
+> **Use when** running an F-Droid review and you need the executable half — shell scripts to rank the review-requested pool, vet a merge request's notes, fetch and verify the built APK, read the pipeline's codequality report, and obtain a VirusTotal scan. Companion to fdroid-review.
+
+Pool, vet, artifact and signer, codequality, VirusTotal — five standalone
+scripts. Verified 2026-12-18.
+
+Human page: `https://droidskills.dev/fdroid-review-tools/` · Published 2026-12-18.
 
 ## Ground rules in every skill
 

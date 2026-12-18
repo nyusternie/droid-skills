@@ -9,6 +9,7 @@
 - [Logcat](https://droidskills.dev/logcat/SKILL.md): capture, filter, triage device logs.
 - [Security audit](https://droidskills.dev/security-audit/SKILL.md): the app attack surface — exported components, deep links, WebViews, backup, network, signing.
 - [F-Droid review](https://droidskills.dev/fdroid-review/SKILL.md): review an app submission — artifact, signer, permissions, device test, VirusTotal, the official report.
+- [F-Droid review tools](https://droidskills.dev/fdroid-review-tools/SKILL.md): the runnable scripts — pool, vet, artifact, codequality, VirusTotal.
 
 ## Optional
 

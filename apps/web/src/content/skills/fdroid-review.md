@@ -79,6 +79,9 @@ labour.
 - Record: package, versionName and versionCode, minSdk, targetSdk, size,
   locale count, `native-code`.
 
+The five steps above are runnable as shell scripts — see the companion skill
+https://droidskills.dev/fdroid-review-tools/SKILL.md.
+
 ## Static pass
 
 `aapt2 dump badging` (or `apkanalyzer`) for permissions and features. Flag
