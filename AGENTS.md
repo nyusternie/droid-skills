@@ -229,6 +229,10 @@ build → mcp:catalog → validate:skills, and only then deploys
 - The three launch skills (owner ruling 2026-11-09): `adb` (pairing /
   authorization / read-only inspection), `android-versions` (the
   API-level landscape), `logcat` (capture / filter / triage).
+- **`security-audit` (2026-12-17)** — the first post-launch skill: the
+  Android-native security audit (framing ruling 2026-12-17), authored
+  entirely from primary Android sources after a full live-verification
+  pass (HANDOFF.md §3).
 - **Next session (owner confirmed 2026-11-10): start adding NEW skills**
   — the candidates and the required live-verification pass are queued in
   HANDOFF.md §5; rule 5 lists the FOUR files each addition touches.

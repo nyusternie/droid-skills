@@ -663,6 +663,36 @@ time: "skill pack" appears nowhere in the repo, and site-facing files
 name Cloudflare only as the hosting platform in config comments
 (_headers/_redirects) — no framing changes needed in the tree.
 
+### 2026-12-17 — first new skill ships: `security-audit` (Android-native)
+
+The framing ruling's first product: an Android-native security-audit
+skill, authored in-house ENTIRELY from primary Android sources after a
+full live-verification pass — 15 developer.android.com pages verified
+2026-12-17, every claim in the skill body carries its source page and
+retrieval date. Nothing is adapted from any upstream skill repo (no
+third-party content → no in-body provenance note needed; decision
+history lives in the license + framing entries above). Verified-fact
+inventory: exported defaults per element (activity/service/receiver:
+any intent filter flips the default to true; provider: false on API
+17+), the Android 12 INSTALL-BLOCKING gate for filtered components
+without explicit android:exported (verbatim warning from the
+intents-filters page), allowBackup default true + the cloud-vs-d2d
+transfer caveat, autoVerify app links (API 23+), PendingIntent
+mutability required targeting S (FLAG_IMMUTABLE recommended),
+addJavascriptInterface's API-17 annotation boundary + all-frames
+injection, the API-30 deprecation of the file-URL WebView settings
+(WebViewAssetLoader), cleartext disabled by default since API 28,
+MODE_PRIVATE default + world-readable deprecated API 17, Keystore
+non-exportability, debuggable default false, and the read-only
+inspection commands (apkanalyzer manifest print, apksigner verify
+--print-certs, dumpsys over ADB). Rule-3 discipline applied: aapt2
+dump xmltree was EXCLUDED — not verifiable on the current tools pages;
+the WebView setAllowFileAccess default prints as UNKNOWN in the skill
+(the reference pages state no stable default — check at runtime). Rule-5
+four-file touch done: collection file, public/SKILL.md (root
+description + directory section), llms.txt, _headers. CI gates + live
+verification follow; receipts appended below.
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).

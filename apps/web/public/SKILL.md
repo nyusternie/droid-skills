@@ -1,6 +1,6 @@
 ---
 name: droidskills
-description: Use when a request involves Android — building, testing, debugging, inspecting, or reverse-engineering Android apps and devices. Covers ADB (USB and wireless pairing, authorization, read-only inspection), the Android version and API-level landscape (current release, version mapping, minSdkVersion and targetSdkVersion), and log capture and triage with logcat. Includes topics such as platform-tools, USB debugging authorization, getprop device facts, behavior-change gates, logcat filters and buffers, and crash-dump triage.
+description: Use when a request involves Android — building, testing, debugging, inspecting, reverse-engineering, or security-auditing Android apps and devices. Covers ADB (USB and wireless pairing, authorization, read-only inspection), the Android version and API-level landscape (current release, version mapping, minSdkVersion and targetSdkVersion), log capture and triage with logcat, and the app attack-surface security audit (exported components, deep links, WebView hardening, backup exposure, network security config, signing). Includes topics such as platform-tools, USB debugging authorization, getprop device facts, behavior-change gates, logcat filters and buffers, crash-dump triage, and read-only APK and manifest inspection.
 license: MIT
 ---
 
@@ -45,6 +45,14 @@ Human page: `https://droidskills.dev/android-versions/` · Published 2026-11-09.
 Filter grammar, buffers, crash dumps, per-process capture. Golden rule: capture before you clear.
 
 Human page: `https://droidskills.dev/logcat/` · Published 2026-11-09.
+
+### security-audit — [Security audit — the app attack surface](https://droidskills.dev/security-audit/SKILL.md)
+
+> **Use when** a task involves reviewing the security posture or attack surface of an Android app, APK, or codebase — exported components and manifest flags, deep links, WebView hardening, backup and data-at-rest exposure, network security config, or signing and packaging. Corrects wrong assumptions with dated, verified facts and read-only inspection commands for AI harnesses.
+
+The exported-component defaults that flip on intent filters, the Android 12 install gate, the allowBackup device-transfer caveat, WebView bridge boundaries, the cleartext timeline, and the read-only inspection kit. Verified 2026-12-17.
+
+Human page: `https://droidskills.dev/security-audit/` · Published 2026-12-17.
 
 ## Ground rules in every skill
 

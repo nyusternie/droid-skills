@@ -11,5 +11,7 @@
   content-type: text/markdown; charset=utf-8
 /logcat/SKILL.md
   content-type: text/markdown; charset=utf-8
+/security-audit/SKILL.md
+  content-type: text/markdown; charset=utf-8
 /llms.txt
   content-type: text/plain; charset=utf-8
