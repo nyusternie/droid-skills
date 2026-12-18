@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "Android Harness — The Agency for Agentic Android: device-tested guides, agentic tooling, and profiles of the top Android harnesses.",
+  "description": "Droid Skills — skill files for Android AI agents: verified, dated corrections to stale model knowledge, served over plain HTTP as SKILL.md files at droidskills.dev.",
   "scripts": {
     "dev": "pnpm --filter droidskills-web dev",
     "build": "pnpm --filter droidskills-web build",

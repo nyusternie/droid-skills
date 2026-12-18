@@ -17,8 +17,9 @@ too). This file is the human entry point.
    and the date you checked. Dated evidence beats reputation.
 2. **Propose a new skill** — open an issue with the topic and the trigger
    ("Use when…") before writing the full file; the scope decision comes
-   first. New skills follow the pattern of the existing three (`adb`,
-   `android-versions`, `logcat`): corrections-first, dated facts,
+   first. New skills follow the pattern of the existing six (`adb`,
+   `android-versions`, `logcat`, `security-audit`, `fdroid-review`,
+   `fdroid-review-tools`): corrections-first, dated facts,
    embedded verification commands, standalone — an agent fetches only the
    one it needs.
 3. **Fix copy, typos, tooling, tests** — open a PR directly. Small diffs

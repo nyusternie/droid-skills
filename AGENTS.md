@@ -63,6 +63,9 @@ email field anywhere on the site).
 │                           # robots.txt, favicon.svg, fonts/ (Orbitron),
 │                           # js/copy.js (the ONE enhancement script, rule 4)
 ├── functions/mcp.ts        # the /mcp MCP endpoint — the ONE dynamic surface (rule 4 amendment)
+├── tools/                 # generate-mcp-catalog.mjs (pnpm mcp:catalog),
+│                          # validate-skills.mjs (the rule-5 refs CI gate),
+│                          # check-pinned-versions.mjs (the rule-8 CI gate)
 ├── .github/workflows/web.yml   # CI + Cloudflare Pages deploy gate
 ├── pnpm-workspace.yaml     # nodeLinker hoisted + overrides + allowBuilds
 └── package.json            # root scripts only; private, no publish
@@ -70,7 +73,7 @@ email field anywhere on the site).
 
 - Package manager: **pnpm 11.x** (see `packageManager` in root package.json).
   Do not commit `node_modules`, `yarn.lock`, or `package-lock.json`.
-- Node >= 18.17 required (CI runs on the self-hosted runner's Node 24).
+- Node >= 18.17 required (CI pins Node 22 via actions/setup-node).
 
 ## Verified-at-a-glance (re-verify before relying — sources inline)
 
@@ -83,21 +86,28 @@ email field anywhere on the site).
   `www.droidskills.dev`) `status=active` (verified 2026-11-10 UTC).
 - **Live (verified 2026-11-10 UTC via `curl --resolve` against Cloudflare
   edge 172.66.47.121 — the dev-box resolver serves stale negatives for
-  fresh DNS):** all routes 200 — `/`, `/about/`, `/skills/`, the three
+  fresh DNS):** all routes 200 — `/`, `/about/`, `/skills/`, the
   skill pages, `/robots.txt`, the `www` host — and the product
   content-types are correct: `/SKILL.md` + `/<skill>/SKILL.md` as
   `text/markdown; charset=utf-8`, `/llms.txt` as `text/plain`.
   Branding-pass additions, same method and date: `/favicon.svg` (200
   `image/svg+xml` — the green robot), `/fonts/orbitron-latin-800.woff2`
   (200 `font/woff2`), `/js/copy.js` (200 `application/javascript` — the
-  one enhancement script, rule 4).
+  one enhancement script, rule 4). Re-verified the same way 2026-12-18
+  with six skills live: every `/<skill>/SKILL.md` carries the
+  content-type (incl. `security-audit`, `fdroid-review`,
+  `fdroid-review-tools`), and the MCP surfaces answer — `/mcp` on both
+  protocol faces (initialize, tools, resources, skills/list, skills/get)
+  and `/mcp-catalog.json`. Receipts: HANDOFF.md §3.
 - **CI:** self-hosted runner `blackhost-ds` on the blackhost VPS, labels
   `self-hosted,Linux,X64,blackhost` — the `blackhost` label is REQUIRED by
   the workflow's `runs-on` (labels only; a runner without it comes online
   but never picks up a job). Secrets `CLOUDFLARE_API_TOKEN` +
   `CLOUDFLARE_ACCOUNT_ID` set 2026-11-10 (write-only, not retrievable).
-  Thirteen consecutive green pipelines (no failure conclusion ever) as of
-  2026-11-10 (HANDOFF.md §1). Runner verified online through every rename
+  Thirteen consecutive green pipelines as of 2026-11-10 (HANDOFF.md §1);
+  the full pipeline record since — every deploy, fix and re-verification —
+  lives in HANDOFF.md §3, the standing CI gotchas in §4 (rule 11).
+  Runner verified online through every rename
   (2026-11-10 arc + the same-day re-rename): the repo is now
   `nyusternie/droid-skills` (TLD-agnostic, hyphenated — the .dev TLD is
   not guaranteed permanent; site domain unchanged).
@@ -241,9 +251,11 @@ build → mcp:catalog → validate:skills, and only then deploys
   fdroid-review: five read-only shell scripts (pool, vet, artifact and
   signer, codequality, VirusTotal), same workstream, second contributed
   skill; the main skill carries a one-line own-host pointer to it.
-- **Next session (owner confirmed 2026-11-10): start adding NEW skills**
-  — the candidates and the required live-verification pass are queued in
-  HANDOFF.md §5; rule 5 lists the FOUR files each addition touches.
+- **The post-launch skill program is OPEN (updated 2026-12-18): six
+  skills live** — the three launch skills, `security-audit`
+  (2026-12-17), and the two contributed F-Droid skills (2026-12-18).
+  Next candidates and the required live-verification pass are queued
+  in HANDOFF.md §5; rule 5 lists the FOUR files each addition touches.
 - New skills follow the ethskills pattern: corrections-first ("what you
   might be wrong about"), dated facts, embedded verification commands.
   Keep each skill standalone — an agent fetches only the one it needs.

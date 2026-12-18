@@ -852,11 +852,25 @@ entries incl. fdroid-review and fdroid-review-tools.
    later (the exact sibling quirk, third time observed).
 5. `curl --resolve` live verification of every route + content-type
    (§1) — all green.
+6. **pnpm/action-setup's default install dir (`~/setup-pnpm`) is SHARED
+   per host user** — concurrent jobs on the same host clobbered each
+   other's shim mid-job (`pnpm: command not found`, three exit-127s on
+   2026-12-18, one verified by run-time overlap). The workflow now
+   installs pnpm to a job-private `dest: ${{ runner.temp }}/pnpm`, calls
+   the zero-dependency catalog tool with node directly, and skips
+   setup-node's `cache: pnpm` (on a persistent runner the store survives
+   on disk — hard-link reuse verified). If pnpm ever vanishes mid-job
+   again, look for another runner under the same host user before
+   anything else.
 
 ## 5. Follow-ups (next-session queue)
 
-- **More skills** — OWNER CONFIRMED 2026-11-10: the NEXT session starts
-  adding new skills. Candidates: gradle-build (AGP/Kotlin version matrix),
+- **More skills** — OPEN and UNDERWAY: three shipped since this queue
+  was written (`security-audit` 2026-12-17; `fdroid-review` and
+  `fdroid-review-tools` 2026-12-18 — the first two CONTRIBUTED skills,
+  from the Root My Android review workstream, which now consumes review
+  skills from https://droidskills.dev/mcp per the 2026-12-18 owner
+  ruling). Remaining candidates: gradle-build (AGP/Kotlin version matrix),
   apk-analysis (aapt/apkanalyzer inspection), screen-capture (screencap /
   screenrecord), app-signing (keystore discipline), play-store-policy
   (targetSdk gates, declaration forms), plus the ethskills analogs
