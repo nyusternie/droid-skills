@@ -55,8 +55,12 @@ jobs:
       # Emits dist/mcp-catalog.json — the catalog the /mcp Pages Function
       # (functions/mcp.ts) serves its tools from, generated from the BUILT
       # skill files so the MCP layer can never drift from what is served.
+      # Called with node directly: the tool is zero-dependency by design,
+      # and the pnpm shim's PATH entry proved flaky mid-job on the apecsdev
+      # stopgap runner (2026-12-18 deploy job: pnpm worked for install+build,
+      # then 'command not found' here).
       - name: Generate MCP catalog
-        run: pnpm mcp:catalog
+        run: node tools/generate-mcp-catalog.mjs
 
       # Validates the dist/ SKILL.md files agents actually fetch, using
       # the spec's official reference validator (agentskills.io
@@ -94,8 +98,9 @@ jobs:
 
       # Same catalog step as the test job — must run after Build, before
       # the wrangler deploy picks up dist/ (the /mcp Function reads it).
+      # node directly (zero-dependency tool; see the test job's note).
       - name: Generate MCP catalog
-        run: pnpm mcp:catalog
+        run: node tools/generate-mcp-catalog.mjs
 
       # Mirrors rootmyandroid@master's live deploy step exactly (verified
       # 2026-11-09 via gh api): v4 + packageManager pnpm + NO wranglerVersion
