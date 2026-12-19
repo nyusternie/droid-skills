@@ -805,6 +805,67 @@ expectations amended to the derived form — 42/42 green. Verified
 live on both faces: the slug description enumerates all seven
 entries incl. fdroid-review and fdroid-review-tools.
 
+### 2026-12-19 — analytics pixel: rule 9's "no tracking" clause amended (first-party, cookieless)
+
+Owner order (quoted in the relay handoff
+`../rootmyandroid-admin/HANDOFF-2026-12-19-droidskills-analytics-pixel.md`,
+r.86): "i did ask for droidskills.dev AND androidharness.com to be
+wired-in to our existing ANALYTICS". androidharness.com was already
+beaming; this satellite had no beacon (live-checked twice: by the admin
+session 2026-12-19, and again in-session before the change —
+`curl --resolve droidskills.dev:443:172.66.47.121 https://droidskills.dev/ |
+grep -c analytics` → 0).
+
+Server side was already DONE and waiting (each verified in-session
+against the cited file, plus a live collector probe BEFORE any change):
+
+- route `analytics.droidskills.dev/v1/analytics/*` on the `droidskills.dev`
+  zone — `rootmyandroid-api/wrangler.jsonc:26`;
+- canonical site key `droidskills.dev` (www + analytics hosts mapped) —
+  `rootmyandroid-api/src/lib/analytics.js:304-306` (SITE_HOSTS);
+- privacy model — no cookies, no cross-site tracking, daily-rotated salted
+  identity hash, separate `rootmyandroid-analytics` D1 —
+  `rootmyandroid-api/src/lib/analytics.js:1-30`;
+- collector live pre-change: `curl --resolve
+  analytics.droidskills.dev:443:172.66.47.121
+  'https://analytics.droidskills.dev/v1/analytics/t.gif?p=%2F'` →
+  HTTP 200 `image/gif` 43B (2026-12-19).
+
+Shipped: the exact androidharness.com pattern (verified live on their
+home page the same day: `t.gif?p=%2F`, 1×1 img, lazy + async decoding)
+with our subdomain and the page path — in the `Base.astro` footer:
+
+    <img
+      src={`https://analytics.droidskills.dev/v1/analytics/t.gif?p=${pixelPath}`}
+      width="1" height="1" alt="" loading="lazy" decoding="async">
+
+with `pixelPath = encodeURIComponent(Astro.url.pathname)` in the layout
+frontmatter — Base is the one layout all five page templates render
+(index, about, skills, [slug], 404), so every page carries it. The `p=`
+format is settled by the live canonicals: paths keep the trailing slash
+(`/about/` beames `p=%2Fabout%2F`). Plain `<img>`, zero JavaScript —
+rule 4 untouched; the astro.config externalLinksNewTab hook rewrites
+only `<a>` tags, so the build is unaffected (and
+`analytics.droidskills.dev` is an own subdomain regardless).
+
+Rule book kept truthful in the same commit:
+
+- AGENTS.md rule 9 amended in place — the 2026-11-09 "no tracking"
+  clause now carries the ONE first-party-pixel exception; every other
+  clause stands. Mirrors how rule 4 was amended.
+- `about.astro` "What is not here" copy amended to the truthful form:
+  page views ARE counted now, by a cookieless first-party pixel — no
+  cookies, no cross-site tracking, no individual profiles; "no accounts,
+  no email addresses, no forms, no ads" all stand. About carries no
+  JSON-LD (verified — no schema prop), so nothing else needed syncing.
+- Shipped HTML comments: Astro emits .astro comments into the live HTML
+  (verified — the footer's GitHub-link ruling comment is on the live home
+  page), so the in-markup pixel comment is sibling-name-free (rule 10);
+  full provenance lives HERE instead.
+
+Post-deploy receipts (run id + edge greps) follow in the receipts
+commit, per the ship-then-receipts convention (2026-12-18 entries above).
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).

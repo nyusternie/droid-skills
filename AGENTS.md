@@ -217,6 +217,17 @@ build → mcp:catalog → validate:skills, and only then deploys
    documented spam signal; retired pages 404 naturally). The astro.config
    `externalLinksNewTab` hook remains as a guard for any future exception.
    No email fields, no accounts, no forms, no tracking, no ads.
+   **Amended 2026-12-19** (owner order, relayed via the rootmyandroid-admin
+   handoff of the same date): the ONE tracking exception is the first-party
+   analytics pixel in `Base.astro`'s footer — a plain `<img>` (zero
+   JavaScript) beaming each page's own path to
+   `analytics.droidskills.dev/v1/analytics/t.gif` (our own subdomain, routed
+   by the rootmyandroid-api worker on this zone; rows land in the
+   `rootmyandroid-analytics` D1). Cookieless, no cross-site tracking, no
+   fingerprinting (privacy model:
+   `rootmyandroid-api/src/lib/analytics.js:1-30`). The About page's
+   visible copy was amended the same day to stay truthful. Every other
+   clause of this rule stands.
 10. **Sibling naming.** The site never names, links, or references the
     sibling properties (rootmyandroid.com, agenticdroid.life,
     androidharness.com) in page content, meta, structured data, or public
