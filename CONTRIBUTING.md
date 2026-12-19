@@ -69,8 +69,9 @@ logic, comments, and structure — treat every file as production-critical.
   between skills use absolute own-host URLs — those ARE the product.
 - **No sibling naming** in page content, meta, structured data, or public
   files. (Repo meta-docs like AGENTS.md and HANDOFF.md may name them.)
-- **No funnel** — no accounts, no forms, no email fields, no tracking, no
-  ads. Do not add one.
+- **No funnel** — no accounts, no forms, no email fields, no ads. Do not
+  add one. The ONE tracking exception is the first-party, cookieless
+  analytics pixel (owner ruling 2026-12-19 — AGENTS.md rule 9).
 - **Versions by number**, never by dessert codename ("Android 17").
 
 ## License

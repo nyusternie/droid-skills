@@ -876,6 +876,14 @@ wording is gone (grep 0); the collector answers the real page paths
 HTTP 200 `image/gif` 43B; `/SKILL.md` content-type untouched
 (`text/markdown; charset=utf-8`).
 
+Session-end sweep (same day, docs-only): both MCP faces re-verified live
+the same way (initialize + tools/list classic; skills/list + skills/get
+modern, SEP-2640 envelope intact) and `/mcp-catalog.json` 200;
+CONTRIBUTING's stale "no tracking" bullet amended to the truthful form
+(same amendment as the About page); AGENTS verified-at-a-glance carries
+the 2026-12-19 receipts. Sweep push is the first to ride the new
+zero-code paths-ignore — no run fired.
+
 ## 4. Infrastructure (all steps verified as landed)
 
 1. GitHub repo push (initial commit, 2026-11-09).

@@ -98,7 +98,15 @@ email field anywhere on the site).
   content-type (incl. `security-audit`, `fdroid-review`,
   `fdroid-review-tools`), and the MCP surfaces answer — `/mcp` on both
   protocol faces (initialize, tools, resources, skills/list, skills/get)
-  and `/mcp-catalog.json`. Receipts: HANDOFF.md §3.
+  and `/mcp-catalog.json`. Re-verified again 2026-12-19 (pixel session,
+  same method): both MCP faces answer (initialize + tools/list classic;
+  skills/list + skills/get modern — SEP-2640 envelope intact), catalog
+  200, `/SKILL.md` still `text/markdown; charset=utf-8` — and the
+  first-party analytics pixel (rule 9 amendment, same day) is LIVE on
+  every page type: `/` `p=%2F`, `/about/` `p=%2Fabout%2F`, `/skills/`,
+  `/fdroid-review/`, the 404 page `p=%2F404%2F`; the collector
+  `analytics.droidskills.dev` answers the real page paths HTTP 200
+  `image/gif`. Receipts: HANDOFF.md §3.
 - **CI:** self-hosted runner `blackhost-ds` on the blackhost VPS, labels
   `self-hosted,Linux,X64,blackhost` — the `blackhost` label is REQUIRED by
   the workflow's `runs-on` (labels only; a runner without it comes online
