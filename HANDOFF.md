@@ -863,8 +863,18 @@ Rule book kept truthful in the same commit:
   page), so the in-markup pixel comment is sibling-name-free (rule 10);
   full provenance lives HERE instead.
 
-Post-deploy receipts (run id + edge greps) follow in the receipts
-commit, per the ship-then-receipts convention (2026-12-18 entries above).
+Post-deploy receipts (this entry's receipts commit): run 50525983794
+green on both jobs (Lint, test & build + Deploy to Cloudflare Pages),
+commit c9c71ab deployed 2026-12-19. Live on the edge same day, all via
+`curl --resolve droidskills.dev:443:172.66.47.121`: the beacon on every
+page type beaming its own path — `/` `t.gif?p=%2F`, `/about/`
+`p=%2Fabout%2F`, `/skills/` `p=%2Fskills%2F`, `/fdroid-review/`
+`p=%2Ffdroid-review%2F`, the 404 page `p=%2F404%2F`; the About copy
+shows the amended truth ("No accounts, no email addresses, no forms,
+no ads" + the cookieless-pixel sentence) and the old "no tracking"
+wording is gone (grep 0); the collector answers the real page paths
+HTTP 200 `image/gif` 43B; `/SKILL.md` content-type untouched
+(`text/markdown; charset=utf-8`).
 
 ## 4. Infrastructure (all steps verified as landed)
 
@@ -923,6 +933,15 @@ commit, per the ship-then-receipts convention (2026-12-18 entries above).
    on disk — hard-link reuse verified). If pnpm ever vanishes mid-job
    again, look for another runner under the same host user before
    anything else.
+7. **Zero-code pushes trigger nothing** (owner order 2026-12-19):
+   `web.yml`'s push trigger carries the canonical paths-ignore
+   `['**.md', 'docs/**', '.github/workflows/web.yml']`. A push whose
+   changed files are ALL on that list (docs sweeps, workflow-config
+   edits) fires no run and deploys nothing — those files ride along
+   with the next code-bearing push's deploy. Any push containing a
+   single code file (.astro, .js, .jsonc, a test, a script) gates
+   fully and deploys on green. Classify before every push:
+   `git diff --name-only @{push}`.
 
 ## 5. Follow-ups (next-session queue)
 

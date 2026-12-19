@@ -8,6 +8,14 @@ name: Web CI
 on:
   push:
     branches: [master]
+    # Zero-code pushes never pay the CI gate (owner order 2026-12-19,
+    # canonical exclusion set): a push where EVERY changed file is on
+    # this list triggers nothing and deploys nothing; a single code
+    # file gates fully. '**.md' catches every nested .md (root
+    # AGENTS.md included), 'docs/**' covers doc trees, and the
+    # workflow's own file makes this filter's delivery push silent
+    # too — config edits are not ship candidates.
+    paths-ignore: ['**.md', 'docs/**', '.github/workflows/web.yml']
   pull_request:
     branches: [master]
 
