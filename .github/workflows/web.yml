@@ -11,11 +11,14 @@ on:
     # Zero-code pushes never pay the CI gate (owner order 2026-12-19,
     # canonical exclusion set): a push where EVERY changed file is on
     # this list triggers nothing and deploys nothing; a single code
-    # file gates fully. '**.md' catches every nested .md (root
-    # AGENTS.md included), 'docs/**' covers doc trees, and the
-    # workflow's own file makes this filter's delivery push silent
-    # too — config edits are not ship candidates.
-    paths-ignore: ['**.md', 'docs/**', '.github/workflows/web.yml']
+    # file gates fully. The workflow's own file makes this filter's
+    # delivery push silent too — config edits are not ship candidates.
+    # Deviation from the canonical set, deliberate (2026-12-27): skill
+    # bodies ARE the product in this repo and they are .md files, so the
+    # blanket '**.md' would never deploy a skill edit. The doc paths are
+    # listed explicitly instead; apps/web/src/content/skills/*.md gates
+    # and deploys like any other content change.
+    paths-ignore: ['AGENTS.md', 'HANDOFF.md', 'README.md', 'docs/**', 'apps/**/README.md', '.github/workflows/web.yml']
   pull_request:
     branches: [master]
 

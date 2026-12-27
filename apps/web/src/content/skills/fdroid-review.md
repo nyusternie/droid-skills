@@ -4,6 +4,7 @@ description: Use when a task involves reviewing an F-Droid app submission or an 
 summary: Review an F-Droid app submission end to end — artifact, signer, permissions, network, device test, VirusTotal, and the official report template.
 title: F-Droid review — testing a submitted app
 published: 2026-12-18
+updated: 2026-12-27
 order: 5
 ---
 
@@ -122,6 +123,25 @@ Scan — and answer every row. Evidence only: file paths, hashes, screen
 text, capture rows, note numbers. Never a policy verdict, never a label,
 never meta-commentary about the reviewer. Close with the tested binary's
 sha256, its signer, the version, the device, and what was not exercised.
+Every negative or limiting line is cleared with the owner before posting
+(see below).
+
+## Negative statements need the owner's word
+
+A negative statement — a bug, a defect, a broken feature, an absence, or a
+"not exercised" line that reads as "the app does not have this" — is never
+posted until the owner has reviewed that exact wording and approved it.
+Present the sentence(s) in chat first, with the evidence, and wait for an
+explicit yes. This is a standing owner order (2026-12-27), and it is not
+about tone: a public note is permanent, and a wrong negative costs the
+author more than a missing positive.
+
+Born from a note that closed with "no download action was found or
+triggered". The control existed in the talk detail's bottom action row, the
+download completed (a 19.7 MB audio file, valid MP3, `Play offline` worked),
+and the posted note had to be corrected in place. The same session produced
+the companion rule: a control missing from the accessibility dump is not
+absent — check the upstream source before writing it as a limitation.
 
 ## When you cannot drive it
 
